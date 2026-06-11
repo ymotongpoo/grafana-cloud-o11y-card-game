@@ -1,0 +1,26 @@
+:root {
+  --bg: #111217;
+  --panel: #181b1f;
+  --panel-2: #22262b;
+  --border: #2c3235;
+  --text: #ccccdc;
+  --text-dim: #8e8e9a;
+  --accent: #f46800;
+  --accent-2: #ff9830;
+  --good: #73bf69;
+  --warn: #f2cc0c;
+  --bad: #e02f44;
+
+  --cat-collect: #5794f2;
+  --cat-store: #b877d9;
+  --cat-visualize: #f2cc0c;
+  --cat-respond: #e02f44;
+  --cat-test: #73bf69;
+  --cat-optimize: #ff9830;
+  --cat-legacy: #6e7178;
+
+  --card-w: 116px;
+  --card-h: 162px;
+  --radius: 8px;
+  --font: 'Inter', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+}
