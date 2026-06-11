@@ -189,6 +189,39 @@ button.primary:hover:not(:disabled) {
   font-weight: 700;
   color: var(--accent-2);
 }
+.player-panel .deck-stats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.deck-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 32px;
+}
+.deck-stat-label {
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.deck-stat b {
+  font-size: 15px;
+  color: var(--text);
+}
+.deck-stat-sep {
+  color: var(--text-dim);
+  font-size: 11px;
+  padding-bottom: 2px;
+}
+.deck-stat-total b {
+  color: var(--accent-2);
+}
+
 .player-panel .stats {
   display: flex;
   flex-wrap: wrap;
@@ -317,6 +350,64 @@ button.primary:hover:not(:disabled) {
   font-size: 16px;
   font-weight: 700;
   color: var(--warn);
+}
+
+/* ---------- card back (face-down pile) ---------- */
+
+.card-back {
+  background: linear-gradient(135deg, #1e2535 0%, #2a3547 100%);
+  border-color: #3a4a60;
+  cursor: default;
+}
+.card-back-pattern {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(244, 104, 0, 0.25);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 5px,
+    rgba(244, 104, 0, 0.06) 5px,
+    rgba(244, 104, 0, 0.06) 6px
+  );
+}
+.card-back-label {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  z-index: 1;
+}
+.card-back-count {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  z-index: 1;
+}
+.card-back.small .card-back-count {
+  font-size: 16px;
+  bottom: 6px;
+  right: 6px;
+}
+.card-back-empty {
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+.pile-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pile-panel h3 {
+  white-space: nowrap;
 }
 
 /* ---------- incident cards ---------- */

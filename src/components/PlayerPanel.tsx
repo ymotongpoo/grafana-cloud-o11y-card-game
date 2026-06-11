@@ -16,27 +16,19 @@ export function PlayerPanel({ player, isActive, showTurnStats }: Props) {
         {player.id === 'human' ? t('ui.you') : t('ui.cpu')}
       </div>
       <div className="rp-big">{player.rp} {t('ui.rp')}</div>
-      <div className="stats">
-        <span>
-          {t('ui.deck')} <b>{player.deck.length}</b>
-        </span>
-        <span>
-          {t('ui.discard')} <b>{player.discard.length}</b>
-        </span>
-        {showTurnStats && (
-          <>
-            <span>
-              {t('ui.credits')} <b>{player.credits}</b>
-            </span>
-            <span>
-              {t('ui.buys')} <b>{player.buysRemaining}</b>
-            </span>
-            <span>
-              {t('ui.resolves')} <b>{player.resolvesRemaining}</b>
-            </span>
-          </>
-        )}
-      </div>
+      {showTurnStats && (
+        <div className="stats">
+          <span>
+            {t('ui.credits')} <b>{player.credits}</b>
+          </span>
+          <span>
+            {t('ui.buys')} <b>{player.buysRemaining}</b>
+          </span>
+          <span>
+            {t('ui.resolves')} <b>{player.resolvesRemaining}</b>
+          </span>
+        </div>
+      )}
     </div>
   )
 }

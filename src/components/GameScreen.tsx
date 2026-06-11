@@ -6,6 +6,7 @@ import { getCardDef, BASIC_CARD_ID } from '../data/featureCards'
 import { useI18n } from '../i18n/I18nContext'
 import { useCpuTurn } from '../hooks/useCpuTurn'
 import { CardView } from './CardView'
+import { CardBack } from './CardBack'
 import { IncidentCardView } from './IncidentCardView'
 import { PlayerPanel } from './PlayerPanel'
 import { GameLog } from './GameLog'
@@ -89,8 +90,21 @@ export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () =>
         <LanguageToggle />
       </header>
 
+      {/* ── CPU row ── */}
       <div className="cpu-row">
         <PlayerPanel player={cpu} isActive={state.active === 'cpu'} showTurnStats={cpuBusy} />
+        <div className="panel pile-panel">
+          <h3>{t('ui.deck')}</h3>
+          <CardBack count={cpu.deck.length} label={t('ui.deck')} small />
+        </div>
+        <div className="panel pile-panel">
+          <h3>{t('ui.cpuHand')}</h3>
+          <CardBack count={cpu.hand.length} label={t('ui.handCount')} small />
+        </div>
+        <div className="panel pile-panel">
+          <h3>{t('ui.discard')}</h3>
+          <CardBack count={cpu.discard.length} label={t('ui.discard')} small />
+        </div>
         <div className="panel" style={{ flex: 1 }}>
           <h3>{t('ui.cpuDeployArea')}</h3>
           <div className="card-row small">
@@ -197,8 +211,13 @@ export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () =>
         </div>
       )}
 
+      {/* ── Human row ── */}
       <div className="human-row">
         <PlayerPanel player={human} isActive={state.active === 'human'} showTurnStats />
+        <div className="panel pile-panel">
+          <h3>{t('ui.deck')}</h3>
+          <CardBack count={human.deck.length} label={t('ui.deck')} />
+        </div>
         <div className="panel" style={{ flex: 1 }}>
           <h3>{t('ui.hand')}</h3>
           <div className="card-row">
@@ -211,6 +230,10 @@ export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () =>
               />
             ))}
           </div>
+        </div>
+        <div className="panel pile-panel">
+          <h3>{t('ui.discard')}</h3>
+          <CardBack count={human.discard.length} label={t('ui.discard')} />
         </div>
         <div className="phase-controls">
           {humanTurn && state.phase === 'deploy' && (
