@@ -2,9 +2,12 @@ import type { Messages } from './en'
 
 export const ja: Messages = {
   // UI chrome
-  'ui.title': 'ObservaCards',
+  'ui.title': 'Grafana Observability Cards',
   'ui.subtitle': 'Grafana Cloud デッキ構築カードゲーム',
   'ui.start': 'ゲーム開始',
+  'ui.tutorial': 'チュートリアル',
+  'ui.next': '次へ',
+  'ui.exitTutorial': 'チュートリアル終了',
   'ui.rules': '遊び方',
   'ui.close': '閉じる',
   'ui.rematch': 'もう一度遊ぶ',
@@ -146,6 +149,23 @@ export const ja: Messages = {
   'log.resolve': '{incident} を解決（+{rp} RP）',
   'log.buy': '{card} を獲得',
   'log.gameOver': 'ゲーム終了 — 勝者: {winner}',
+
+  // Tutorial
+  'tutorial.title': 'チュートリアル',
+  'tutorial.welcome':
+    'ようこそ！目的は、盤面上部の赤いカード「インシデント」を解決して信頼性ポイント（RP）を集めることです。先に 10 RP に到達した方が勝ちです。',
+  'tutorial.deploy':
+    'デプロイフェイズです。手札のカードをすべてクリックして場に出しましょう。レガシー運用カードは1枚につき1クレジットになります。',
+  'tutorial.endDeploy': '「デプロイ完了」を押しましょう。クレジットが集計されます。',
+  'tutorial.buy':
+    'クレジットが5あります。マーケットプレイスから機能カードを買いましょう。おすすめは Profiles (Pyroscope) — インシデント「メモリリーク」がプロファイルシグナルを要求しているからです。重要：買ったカードは捨て札に入り、山札がシャッフルされた後（約2ターン後）に手札へ来ます。',
+  'tutorial.incidentReq':
+    'インシデントカードを見てください。各必要条件に ✓ / ✗ が表示されています。✗ は「このターンにデプロイしたカードでは、そのシグナルが足りない」という意味です。レガシーカードはシグナルを持たないので、Metrics (Mimir) や Profiles (Pyroscope) などの機能カードを買って揃えます。',
+  'tutorial.endTurn': '「ターン終了」を押しましょう。CPU のターンが進みます。ログで動きを追えます。',
+  'tutorial.resolve':
+    '毎ターン、デプロイとシグナルカードの購入を続けましょう。インシデントの条件がすべて ✓ になり、コストを支払えると緑色に光ります。クリックして解決し、RP を獲得しましょう！',
+  'tutorial.done':
+    '初めてのインシデント解決です！🎉 これが基本ループ：デプロイ → 解決 → 購入。先に 10 RP で勝利です。がんばって！',
 
   // Rules modal
   'rules.title': '遊び方',

@@ -1,4 +1,4 @@
-# ObservaCards — Grafana Cloud Card Game
+# Grafana Observability Cards
 
 Grafana Cloud の各機能の使い方を楽しく学べるデッキ構築型ブラウザカードゲームです。
 [AWS BuilderCards](https://aws.amazon.com/gametech/buildercards/) にインスパイアされています。

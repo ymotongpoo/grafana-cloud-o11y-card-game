@@ -7,15 +7,33 @@ function newSeed(): number {
   return Math.floor(Math.random() * 0x7fffffff)
 }
 
+// Fixed seed for the tutorial: the marketplace opens with Pyroscope and Mimir,
+// and the incident row contains Memory Leak (requires profiles only) — the
+// "memory leak → profiler" lesson is playable on the first deck cycle.
+const TUTORIAL_SEED = 18
+
+interface GameConfig {
+  seed: number
+  tutorial: boolean
+}
+
 export default function App() {
-  const [gameSeed, setGameSeed] = useState<number | null>(null)
+  const [game, setGame] = useState<GameConfig | null>(null)
 
   return (
     <I18nProvider>
-      {gameSeed === null ? (
-        <TitleScreen onStart={() => setGameSeed(newSeed())} />
+      {game === null ? (
+        <TitleScreen
+          onStart={() => setGame({ seed: newSeed(), tutorial: false })}
+          onTutorial={() => setGame({ seed: TUTORIAL_SEED, tutorial: true })}
+        />
       ) : (
-        <GameScreen key={gameSeed} seed={gameSeed} onRematch={() => setGameSeed(newSeed())} />
+        <GameScreen
+          key={`${game.seed}-${game.tutorial}`}
+          seed={game.seed}
+          tutorial={game.tutorial}
+          onRematch={() => setGame({ seed: newSeed(), tutorial: false })}
+        />
       )}
     </I18nProvider>
   )

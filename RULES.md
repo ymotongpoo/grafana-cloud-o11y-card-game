@@ -1,4 +1,4 @@
-# ObservaCards — ルールブック / Rulebook
+# Grafana Observability Cards — ルールブック / Rulebook
 
 Grafana Cloud の機能を学べるデッキ構築型カードゲーム。
 A deck-building card game for learning Grafana Cloud features.

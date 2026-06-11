@@ -1,8 +1,11 @@
 export const en = {
   // UI chrome
-  'ui.title': 'ObservaCards',
+  'ui.title': 'Grafana Observability Cards',
   'ui.subtitle': 'The Grafana Cloud deck-building game',
   'ui.start': 'Start Game',
+  'ui.tutorial': 'Tutorial',
+  'ui.next': 'Next',
+  'ui.exitTutorial': 'Exit tutorial',
   'ui.rules': 'How to Play',
   'ui.close': 'Close',
   'ui.rematch': 'Play Again',
@@ -144,6 +147,23 @@ export const en = {
   'log.resolve': 'resolved {incident} (+{rp} RP)',
   'log.buy': 'acquired {card}',
   'log.gameOver': 'Game over — winner: {winner}',
+
+  // Tutorial
+  'tutorial.title': 'Tutorial',
+  'tutorial.welcome':
+    'Welcome! Your goal: resolve incidents (the red cards at the top) to earn Reliability Points (RP). First to 10 RP wins.',
+  'tutorial.deploy':
+    'Deploy phase — click every card in your hand to put it into play. Each Legacy Ops card is worth 1 credit.',
+  'tutorial.endDeploy': 'Now press "Finish deploying". Your credits get totaled.',
+  'tutorial.buy':
+    'You have 5 credits. Buy a feature card from the marketplace — Profiles (Pyroscope) is a great pick, since the Memory Leak incident requires the Profiles signal. Important: bought cards go to your DISCARD pile and reach your hand after your deck reshuffles (about 2 turns).',
+  'tutorial.incidentReq':
+    'Look at the incident cards: each requirement now shows ✓ or ✗. ✗ means the cards you deployed THIS turn don\'t provide that signal. Legacy cards carry no signals — that\'s why you buy feature cards like Metrics (Mimir) or Profiles (Pyroscope).',
+  'tutorial.endTurn': 'Press "End turn". The CPU plays its turn — follow along in the log.',
+  'tutorial.resolve':
+    'Keep deploying and buying signal cards each turn. When an incident shows all ✓ and you can pay its cost, it glows green — click it to resolve and earn RP!',
+  'tutorial.done':
+    'You resolved your first incident! 🎉 That\'s the whole loop: deploy → resolve → buy. First to 10 RP wins. Good luck!',
 
   // Rules modal
   'rules.title': 'How to Play',

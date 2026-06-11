@@ -2,7 +2,9 @@ import { useMemo, useReducer, useState } from 'react'
 import type { GameAction, GameState } from '../engine/types'
 import { EngineError, applyAction, legalActions } from '../engine/engine'
 import { createInitialState } from '../engine/setup'
+import { requirementProgress } from '../engine/rules'
 import { getCardDef, BASIC_CARD_ID } from '../data/featureCards'
+import { getIncidentDef } from '../data/incidentCards'
 import { useI18n } from '../i18n/I18nContext'
 import { useCpuTurn } from '../hooks/useCpuTurn'
 import { CardView } from './CardView'
@@ -13,6 +15,7 @@ import { GameLog } from './GameLog'
 import { LanguageToggle } from './LanguageToggle'
 import { RulesModal } from './RulesModal'
 import { GameOverScreen } from './GameOverScreen'
+import { TutorialOverlay } from './TutorialOverlay'
 
 function reducer(state: GameState, action: GameAction): GameState {
   try {
@@ -23,11 +26,20 @@ function reducer(state: GameState, action: GameAction): GameState {
   }
 }
 
-export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () => void }) {
+export function GameScreen({
+  seed,
+  tutorial = false,
+  onRematch,
+}: {
+  seed: number
+  tutorial?: boolean
+  onRematch: () => void
+}) {
   const { t } = useI18n()
   const [state, dispatch] = useReducer(reducer, seed, createInitialState)
   const [trashMode, setTrashMode] = useState(false)
   const [showRules, setShowRules] = useState(false)
+  const [showTutorial, setShowTutorial] = useState(tutorial)
   const { cpuBusy, skip } = useCpuTurn(state, dispatch)
 
   const legal = useMemo(() => legalActions(state), [state])
@@ -38,6 +50,8 @@ export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () =>
 
   const isLegal = (a: GameAction) => legal.some((l) => JSON.stringify(l) === JSON.stringify(a))
   const canTrash = legal.some((a) => a.type === 'TRASH_LEGACY')
+
+  const deployedDefs = useMemo(() => human.deployed.map((c) => getCardDef(c.defId)), [human.deployed])
 
   const onHandCardClick = (uid: number, defId: string) => {
     if (!humanTurn || state.phase !== 'deploy') return
@@ -131,6 +145,8 @@ export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () =>
                   incidentId={id}
                   resolvable={humanTurn && isLegal({ type: 'RESOLVE_INCIDENT', slot })}
                   onResolve={() => dispatch({ type: 'RESOLVE_INCIDENT', slot })}
+                  progress={humanTurn ? requirementProgress(getIncidentDef(id), deployedDefs) : undefined}
+                  credits={humanTurn && state.phase === 'action' ? human.credits : undefined}
                 />
               ) : (
                 <div key={slot} className="incident-empty">
@@ -255,6 +271,7 @@ export function GameScreen({ seed, onRematch }: { seed: number; onRematch: () =>
       </div>
 
       {showRules && <RulesModal onClose={() => setShowRules(false)} />}
+      {showTutorial && <TutorialOverlay state={state} onExit={() => setShowTutorial(false)} />}
     </div>
   )
 }

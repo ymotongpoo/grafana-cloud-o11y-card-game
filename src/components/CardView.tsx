@@ -3,7 +3,7 @@ import { getCardDef } from '../data/featureCards'
 import { useI18n } from '../i18n/I18nContext'
 import type { MessageKey } from '../i18n/en'
 
-const SIGNAL_ICON: Record<SignalTag, string> = {
+export const SIGNAL_ICON: Record<SignalTag, string> = {
   metrics: '📈',
   logs: '📋',
   traces: '🔗',

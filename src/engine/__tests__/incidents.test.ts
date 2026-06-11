@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { meetsRequirements } from '../rules'
+import { meetsRequirements, requirementProgress } from '../rules'
 import { applyAction, EngineError, legalActions } from '../engine'
 import { getCardDef } from '../../data/featureCards'
 import { getIncidentDef } from '../../data/incidentCards'
@@ -43,6 +43,50 @@ describe('meetsRequirements', () => {
   it('wildcard is not consumed by an already-covered signal', () => {
     const inc = getIncidentDef('error-rate-surge') // metrics + logs
     expect(meetsRequirements(inc, defs('mimir', 'mimir', 'ml-sift'))).toBe(true)
+  })
+})
+
+describe('requirementProgress', () => {
+  it('marks individually met and missing signals', () => {
+    const inc = getIncidentDef('latency-spike') // metrics + traces
+    const p = requirementProgress(inc, defs('mimir'))
+    expect(p.signals).toEqual([
+      { tag: 'metrics', met: true },
+      { tag: 'traces', met: false },
+    ])
+    expect(p.allMet).toBe(false)
+  })
+
+  it('marks category requirements', () => {
+    const inc = getIncidentDef('major-outage') // metrics+logs+traces + respond
+    const p = requirementProgress(inc, defs('mimir', 'loki', 'tempo'))
+    expect(p.signals.every((s) => s.met)).toBe(true)
+    expect(p.categories).toEqual([{ cat: 'respond', met: false }])
+    expect(p.allMet).toBe(false)
+  })
+
+  it('wildcards cover missing signals in requirement order', () => {
+    const inc = getIncidentDef('latency-spike') // metrics + traces
+    const p = requirementProgress(inc, defs('ml-sift')) // one wildcard
+    expect(p.signals).toEqual([
+      { tag: 'metrics', met: true },
+      { tag: 'traces', met: false },
+    ])
+    expect(p.allMet).toBe(false)
+  })
+
+  it('allMet agrees with meetsRequirements', () => {
+    const inc = getIncidentDef('major-outage')
+    const sets = [
+      defs('mimir', 'loki', 'tempo', 'oncall'),
+      defs('mimir', 'loki', 'tempo'),
+      defs('k8s-monitoring', 'tempo', 'alerting'),
+      defs('ml-sift', 'ml-sift', 'ml-sift', 'incident'),
+      defs(),
+    ]
+    for (const d of sets) {
+      expect(requirementProgress(inc, d).allMet).toBe(meetsRequirements(inc, d))
+    }
   })
 })
 

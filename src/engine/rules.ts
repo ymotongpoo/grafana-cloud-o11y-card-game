@@ -44,6 +44,43 @@ export function meetsRequirements(incident: IncidentDef, deployed: CardDef[]): b
   return true
 }
 
+export interface RequirementProgress {
+  signals: { tag: SignalTag; met: boolean }[]
+  categories: { cat: Category; met: boolean }[]
+  allMet: boolean
+}
+
+// Per-requirement breakdown of meetsRequirements, for UI display.
+// Wildcards are assigned greedily to required signals not covered concretely,
+// in requirement order — consistent with meetsRequirements.
+export function requirementProgress(incident: IncidentDef, deployed: CardDef[]): RequirementProgress {
+  const concrete = new Set<SignalTag>()
+  let wildcards = 0
+  for (const d of deployed) {
+    for (const s of d.signals) {
+      if (s === 'wildcard') wildcards++
+      else concrete.add(s)
+    }
+  }
+  const signals = (incident.requires.signals ?? []).map((tag) => {
+    if (concrete.has(tag)) return { tag, met: true }
+    if (wildcards > 0) {
+      wildcards--
+      return { tag, met: true }
+    }
+    return { tag, met: false }
+  })
+  const categories = (incident.requires.categories ?? []).map((cat) => ({
+    cat,
+    met: deployed.some((d) => d.category === cat),
+  }))
+  return {
+    signals,
+    categories,
+    allMet: signals.every((s) => s.met) && categories.every((c) => c.met),
+  }
+}
+
 // "Modernize": once per turn, if deployed feature cards outnumber deployed
 // legacy cards, one legacy card may be trashed. Card effects (trashLegacy)
 // grant additional trashes.
